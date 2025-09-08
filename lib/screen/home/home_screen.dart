@@ -62,11 +62,11 @@ class _HomeScreenState extends State<HomeScreen> {
               focusNode: _focusNode,
               onChanged: _onQueryChanged,
               onSubmitted: (value) {
-                final q = value.trim();
-                if (q.isEmpty) {
+                final query = value.trim();
+                if (query.isEmpty) {
                   context.read<RestaurantProvider>().fetchRestaurantList();
                 } else {
-                  context.read<RestaurantProvider>().searchRestaurant(q);
+                  context.read<RestaurantProvider>().searchRestaurant(query);
                 }
               },
               textInputAction: TextInputAction.search,
@@ -84,36 +84,38 @@ class _HomeScreenState extends State<HomeScreen> {
             child: Consumer<RestaurantProvider>(
               builder: (context, value, child) {
                 return switch (value.listState) {
-                  RestaurantNoneState() => const Center(
-                    child: Text("No Data"),
-                  ),
+                  RestaurantNoneState() => const Center(child: Text("No Data")),
                   RestaurantLoadingState() => const Center(
                     child: CircularProgressIndicator(),
                   ),
                   RestaurantErrorState(error: var message) => Center(
                     child: Text(message),
                   ),
-                  RestaurantLoadedState(data: var restaurantList) => restaurantList.isEmpty
-                      ? const Center(child: Text("No suitable restaurants"))
-                      : ListView.builder(
-                    itemCount: restaurantList.length,
-                    itemBuilder: (context, index) {
-                      final restaurant = restaurantList[index];
-                      return Padding(
-                        padding: const EdgeInsets.symmetric(horizontal: 12, vertical: 8),
-                        child: RestaurantCard(
-                          restaurant: restaurant,
-                          onTap: () {
-                            Navigator.pushNamed(
-                              context,
-                              NavigationRoute.detailRoute.name,
-                              arguments: restaurant.id,
-                            );
-                          },
-                        ),
-                      );
-                    },
-                  ),
+                  RestaurantLoadedState(data: var restaurantList) =>
+                    restaurantList.isEmpty
+                        ? const Center(child: Text("No suitable restaurants"))
+                        : ListView.builder(
+                            itemCount: restaurantList.length,
+                            itemBuilder: (context, index) {
+                              final restaurant = restaurantList[index];
+                              return Padding(
+                                padding: const EdgeInsets.symmetric(
+                                  horizontal: 12,
+                                  vertical: 8,
+                                ),
+                                child: RestaurantCard(
+                                  restaurant: restaurant,
+                                  onTap: () {
+                                    Navigator.pushNamed(
+                                      context,
+                                      NavigationRoute.detailRoute.name,
+                                      arguments: restaurant.id,
+                                    );
+                                  },
+                                ),
+                              );
+                            },
+                          ),
                 };
               },
             ),

@@ -34,7 +34,9 @@ class Restaurant {
       categories: List<Category>.from(
         json["categories"]?.map((x) => Category.fromJson(x)) ?? [],
       ),
-      menus: json["menus"] != null ? Menus.fromJson(json["menus"]) : Menus(foods: [], drinks: []),
+      menus: json["menus"] != null
+          ? Menus.fromJson(json["menus"])
+          : Menus(foods: [], drinks: []),
       customerReviews: List<CustomerReview>.from(
         json["customerReviews"]?.map((x) => CustomerReview.fromJson(x)) ?? [],
       ),

@@ -47,6 +47,8 @@ class BodyOfDetailScreenWidget extends StatelessWidget {
                         maxLines: 2,
                         overflow: TextOverflow.ellipsis,
                       ),
+                      const SizedBox(height: 2),
+                      Text(restaurant.city, style: textTheme.labelMedium),
                     ],
                   ),
                 ),
@@ -65,6 +67,18 @@ class BodyOfDetailScreenWidget extends StatelessWidget {
               ],
             ),
             const SizedBox(height: 16),
+            if (restaurant.categories.isNotEmpty) ...[
+              Text('Categories', style: Theme.of(context).textTheme.titleLarge),
+              const SizedBox(height: 8),
+              Wrap(
+                spacing: 8,
+                runSpacing: 8,
+                children: restaurant.categories
+                    .map((categori) => Chip(label: Text(categori.name)))
+                    .toList(),
+              ),
+              const SizedBox(height: 20),
+            ],
             Text(
               restaurant.description,
               style: textTheme.bodyLarge,
@@ -147,11 +161,11 @@ class BodyOfDetailScreenWidget extends StatelessWidget {
                   arguments: restaurant.id,
                 );
               },
-              icon: const Icon(Icons.rate_review_outlined, color: Colors.black),
-              label: const Text(
-                'Add Review',
-                style: TextStyle(color: Colors.black),
+              icon: Icon(
+                Icons.rate_review_outlined,
+                color: Theme.of(context).colorScheme.onSurface.withOpacity(0.6),
               ),
+              label: Text('Add Review', style: textTheme.bodyMedium),
               style: ElevatedButton.styleFrom(
                 minimumSize: const Size(double.infinity, 48),
               ),

@@ -47,7 +47,7 @@ class RestaurantCard extends StatelessWidget {
                               strokeWidth: 2.5,
                               value: progress.expectedTotalBytes != null
                                   ? progress.cumulativeBytesLoaded /
-                                  (progress.expectedTotalBytes ?? 1)
+                                        (progress.expectedTotalBytes ?? 1)
                                   : null,
                             ),
                           );
@@ -84,10 +84,9 @@ class RestaurantCard extends StatelessWidget {
                             child: Text(
                               restaurant.city,
                               style: textTheme.bodyMedium?.copyWith(
-                                color: Theme.of(context)
-                                    .colorScheme
-                                    .onSurface
-                                    .withOpacity(0.8),
+                                color: Theme.of(
+                                  context,
+                                ).colorScheme.onSurface.withOpacity(0.8),
                               ),
                               maxLines: 1,
                               overflow: TextOverflow.ellipsis,
@@ -102,7 +101,11 @@ class RestaurantCard extends StatelessWidget {
                       value: restaurant.rating.toStringAsFixed(1),
                       child: Row(
                         children: [
-                          Icon(Icons.star_rounded, size: 18, color: Colors.amber),
+                          Icon(
+                            Icons.star_rounded,
+                            size: 18,
+                            color: Colors.amber,
+                          ),
                           const SizedBox(width: 6),
                           Text(
                             restaurant.rating.toStringAsFixed(1),

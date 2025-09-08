@@ -1,4 +1,3 @@
-
 sealed class RestaurantResultState<T> {}
 
 class RestaurantNoneState<T> extends RestaurantResultState<T> {}

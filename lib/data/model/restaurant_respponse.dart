@@ -75,11 +75,14 @@ class RestaurantSearchResponse {
     required this.restaurants,
   });
 
-  factory RestaurantSearchResponse.fromJson(Map<String, dynamic> json) => RestaurantSearchResponse(
-    error: json["error"],
-    founded: json["founded"],
-    restaurants: List<Restaurant>.from(json["restaurants"].map((x) => Restaurant.fromJson(x))),
-  );
+  factory RestaurantSearchResponse.fromJson(Map<String, dynamic> json) =>
+      RestaurantSearchResponse(
+        error: json["error"],
+        founded: json["founded"],
+        restaurants: List<Restaurant>.from(
+          json["restaurants"].map((x) => Restaurant.fromJson(x)),
+        ),
+      );
 
   Map<String, dynamic> toJson() => {
     "error": error,
@@ -99,15 +102,20 @@ class RestaurantReviewResponse {
     required this.customerReviews,
   });
 
-  factory RestaurantReviewResponse.fromJson(Map<String, dynamic> json) => RestaurantReviewResponse(
-    error: json["error"],
-    message: json["message"],
-    customerReviews: List<CustomerReview>.from(json["customerReviews"].map((x) => CustomerReview.fromJson(x))),
-  );
+  factory RestaurantReviewResponse.fromJson(Map<String, dynamic> json) =>
+      RestaurantReviewResponse(
+        error: json["error"],
+        message: json["message"],
+        customerReviews: List<CustomerReview>.from(
+          json["customerReviews"].map((x) => CustomerReview.fromJson(x)),
+        ),
+      );
 
   Map<String, dynamic> toJson() => {
     "error": error,
     "message": message,
-    "customerReviews": List<dynamic>.from(customerReviews.map((x) => x.toJson())),
+    "customerReviews": List<dynamic>.from(
+      customerReviews.map((x) => x.toJson()),
+    ),
   };
 }

@@ -14,8 +14,7 @@ void main() {
       providers: [
         Provider(create: (context) => ApiServices()),
         ChangeNotifierProvider(
-          create: (contex) =>
-              RestaurantProvider(contex.read<ApiServices>()),
+          create: (contex) => RestaurantProvider(contex.read<ApiServices>()),
         ),
       ],
       child: MyApp(),
@@ -31,7 +30,7 @@ class MyApp extends StatelessWidget {
     return MaterialApp(
       title: 'Restaurant App',
       theme: RestaurantTheme.lightTheme,
-      darkTheme: RestaurantTheme.lightTheme,
+      darkTheme: RestaurantTheme.darkTheme,
       themeMode: ThemeMode.system,
       initialRoute: NavigationRoute.homeRoute.name,
       routes: {
