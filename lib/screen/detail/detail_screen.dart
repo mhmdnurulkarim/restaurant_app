@@ -1,9 +1,11 @@
 import 'package:flutter/material.dart';
 import 'package:provider/provider.dart';
+import 'package:restaurant_app/provider/favorite_icon_provider.dart';
 
 import '../../provider/restaurant_provider.dart';
 import '../../static/restaurant_result_state.dart';
 import 'body_of_detail_screen_widget.dart';
+import 'favorite_icon_widget.dart';
 
 class DetailScreen extends StatefulWidget {
   final String restaurantId;
@@ -28,10 +30,26 @@ class _DetailScreenState extends State<DetailScreen> {
   @override
   Widget build(BuildContext context) {
     return Scaffold(
-      appBar: AppBar(title: const Text('Restaurant Detail')),
+      appBar: AppBar(
+        title: const Text('Restaurant Detail'),
+        actions: [
+          ChangeNotifierProvider(
+            create: (context) => FavoriteIconProvider(),
+            child: Consumer<RestaurantProvider>(
+              builder: (context, value, child) {
+                return switch (value.detailState) {
+                  RestaurantLoadedState(data: var restaurant) =>
+                    FavoriteIconWidget(restaurant: restaurant),
+                  _ => const SizedBox(),
+                };
+              },
+            ),
+          ),
+        ],
+      ),
       body: Consumer<RestaurantProvider>(
-        builder: (context, provider, child) {
-          return switch (provider.detailState) {
+        builder: (context, value, child) {
+          return switch (value.detailState) {
             RestaurantNoneState() => const Center(child: Text("No Data")),
             RestaurantLoadingState() => const Center(
               child: CircularProgressIndicator(),

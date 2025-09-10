@@ -1,3 +1,5 @@
+import 'dart:developer';
+
 import 'package:flutter/material.dart';
 import 'package:restaurant_app/data/api/api_services.dart';
 
@@ -11,10 +13,11 @@ class RestaurantProvider extends ChangeNotifier {
 
   RestaurantResultState<List<Restaurant>> _listState =
       RestaurantNoneState<List<Restaurant>>();
-  RestaurantResultState<Restaurant> _detailState =
-      RestaurantNoneState<Restaurant>();
 
   RestaurantResultState<List<Restaurant>> get listState => _listState;
+
+  RestaurantResultState<Restaurant> _detailState =
+      RestaurantNoneState<Restaurant>();
 
   RestaurantResultState<Restaurant> get detailState => _detailState;
 
@@ -26,7 +29,7 @@ class RestaurantProvider extends ChangeNotifier {
       final response = await _apiServices.getRestaurantList();
 
       if (response.error) {
-        _listState = RestaurantErrorState<List<Restaurant>>(response.message);
+        _detailState = RestaurantErrorState("Failed to load restaurant list. Please try again later.");
         notifyListeners();
       } else {
         _listState = RestaurantLoadedState<List<Restaurant>>(
@@ -35,7 +38,8 @@ class RestaurantProvider extends ChangeNotifier {
         notifyListeners();
       }
     } on Exception catch (e) {
-      _listState = RestaurantErrorState<List<Restaurant>>(e.toString());
+      _detailState = RestaurantErrorState("Something went wrong while loading restaurants. Please check your connection.");
+      log(e.toString(), name: "ERROR_RestaurantProvider", level: 1000);
       notifyListeners();
     }
   }
@@ -48,14 +52,15 @@ class RestaurantProvider extends ChangeNotifier {
       final response = await _apiServices.getRestaurantDetail(restaurantId);
 
       if (response.error) {
-        _detailState = RestaurantErrorState<Restaurant>(response.message);
+        _detailState = RestaurantErrorState("Failed to load restaurant details. Please try again.");
         notifyListeners();
       } else {
         _detailState = RestaurantLoadedState<Restaurant>(response.restaurant);
         notifyListeners();
       }
     } on Exception catch (e) {
-      _detailState = RestaurantErrorState<Restaurant>(e.toString());
+      _detailState = RestaurantErrorState("Something went wrong while fetching restaurant details.");
+      log(e.toString(), name: "ERROR_RestaurantProvider", level: 1000);
       notifyListeners();
     }
   }
@@ -74,7 +79,8 @@ class RestaurantProvider extends ChangeNotifier {
 
       notifyListeners();
     } catch (e) {
-      _listState = RestaurantErrorState<List<Restaurant>>(e.toString());
+      _detailState = RestaurantErrorState("Failed to search restaurants. Please try again.");
+      log(e.toString(), name: "ERROR_RestaurantProvider", level: 1000);
       notifyListeners();
     }
   }
@@ -94,14 +100,15 @@ class RestaurantProvider extends ChangeNotifier {
       _detailState = RestaurantLoadingState<Restaurant>();
       notifyListeners();
 
-      final detailRes = await _apiServices.getRestaurantDetail(restaurantId);
-      if (detailRes.error) {
-        _detailState = RestaurantErrorState<Restaurant>(detailRes.message);
+      final response = await _apiServices.getRestaurantDetail(restaurantId);
+      if (response.error) {
+        _detailState = RestaurantErrorState("Failed to post review. Please try again.");
       } else {
-        _detailState = RestaurantLoadedState<Restaurant>(detailRes.restaurant);
+        _detailState = RestaurantLoadedState<Restaurant>(response.restaurant);
       }
     } on Exception catch (e) {
-      _detailState = RestaurantErrorState<Restaurant>(e.toString());
+      _detailState = RestaurantErrorState("Something went wrong while posting your review.");
+      log(e.toString(), name: "ERROR_RestaurantProvider", level: 1000);
       notifyListeners();
     }
   }

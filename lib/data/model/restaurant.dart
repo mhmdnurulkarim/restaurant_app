@@ -9,6 +9,7 @@ class Restaurant {
   Menus menus;
   double rating;
   List<CustomerReview> customerReviews;
+  int favorite;
 
   Restaurant({
     required this.id,
@@ -21,6 +22,7 @@ class Restaurant {
     required this.menus,
     required this.rating,
     required this.customerReviews,
+    required this.favorite,
   });
 
   factory Restaurant.fromJson(Map<String, dynamic> json) {
@@ -41,6 +43,7 @@ class Restaurant {
         json["customerReviews"]?.map((x) => CustomerReview.fromJson(x)) ?? [],
       ),
       rating: (json["rating"] as num?)!.toDouble(),
+      favorite: json["favorite"] ?? 0,
     );
   }
 
@@ -58,6 +61,7 @@ class Restaurant {
       "customerReviews": List<dynamic>.from(
         customerReviews.map((x) => x.toJson()),
       ),
+      "favorite": favorite,
     };
   }
 }
