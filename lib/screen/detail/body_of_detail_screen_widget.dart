@@ -1,7 +1,7 @@
 import 'package:flutter/material.dart';
 import 'package:restaurant_app/data/model/restaurant.dart';
 
-import '../../static/navigation_route.dart';
+import '../../utils/navigation_route.dart';
 
 class BodyOfDetailScreenWidget extends StatelessWidget {
   final Restaurant restaurant;

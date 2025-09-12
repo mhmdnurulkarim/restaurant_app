@@ -2,8 +2,8 @@ import 'package:flutter/material.dart';
 import 'package:provider/provider.dart';
 import 'package:restaurant_app/provider/favorite_icon_provider.dart';
 
-import '../../data/model/restaurant.dart';
-import '../../provider/local_database_provider.dart';
+import '../data/model/restaurant.dart';
+import '../provider/local_database_provider.dart';
 
 class FavoriteIconWidget extends StatefulWidget {
   final Restaurant restaurant;

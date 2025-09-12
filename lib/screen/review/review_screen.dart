@@ -1,10 +1,10 @@
 import 'package:flutter/material.dart';
 import 'package:provider/provider.dart';
-import 'package:restaurant_app/screen/home/restaurant_card_widget.dart';
+import 'package:restaurant_app/widgets/restaurant_card_widget.dart';
 
 import '../../data/model/restaurant.dart';
 import '../../provider/restaurant_provider.dart';
-import '../../static/restaurant_result_state.dart';
+import '../../utils/restaurant_result_state.dart';
 
 class ReviewScreen extends StatefulWidget {
   final String restaurantId;

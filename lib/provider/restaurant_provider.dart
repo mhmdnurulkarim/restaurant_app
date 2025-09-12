@@ -4,7 +4,7 @@ import 'package:flutter/material.dart';
 import 'package:restaurant_app/data/api/api_services.dart';
 
 import '../data/model/restaurant.dart';
-import '../static/restaurant_result_state.dart';
+import '../utils/restaurant_result_state.dart';
 
 class RestaurantProvider extends ChangeNotifier {
   final ApiServices _apiServices;

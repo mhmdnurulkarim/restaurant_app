@@ -1,9 +1,9 @@
 import 'package:flutter/material.dart';
 import 'package:provider/provider.dart';
-import 'package:restaurant_app/screen/home/restaurant_card_widget.dart';
+import 'package:restaurant_app/widgets/restaurant_card_widget.dart';
 
 import '../../provider/local_database_provider.dart';
-import '../../static/navigation_route.dart';
+import '../../utils/navigation_route.dart';
 
 class FavoriteScreen extends StatefulWidget {
   const FavoriteScreen({super.key});

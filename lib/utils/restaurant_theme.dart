@@ -3,33 +3,33 @@ import 'package:google_fonts/google_fonts.dart';
 
 class RestaurantTheme {
   static ThemeData get lightTheme {
-    final cs = ColorScheme.fromSeed(
+    final scheme = ColorScheme.fromSeed(
       seedColor: Colors.orange,
       brightness: Brightness.light,
     );
 
     return ThemeData(
-      colorScheme: cs,
+      colorScheme: scheme,
       brightness: Brightness.light,
       textTheme: GoogleFonts.interTextTheme(
         ThemeData(brightness: Brightness.light).textTheme,
-      ).apply(bodyColor: cs.onSurface, displayColor: cs.onSurface),
+      ).apply(bodyColor: scheme.onSurface, displayColor: scheme.onSurface),
       useMaterial3: true,
     );
   }
 
   static ThemeData get darkTheme {
-    final cs = ColorScheme.fromSeed(
+    final scheme = ColorScheme.fromSeed(
       seedColor: Colors.orange,
       brightness: Brightness.dark,
     );
 
     return ThemeData(
-      colorScheme: cs,
+      colorScheme: scheme,
       brightness: Brightness.dark,
       textTheme: GoogleFonts.interTextTheme(
         ThemeData(brightness: Brightness.dark).textTheme,
-      ).apply(bodyColor: cs.onSurface, displayColor: cs.onSurface),
+      ).apply(bodyColor: scheme.onSurface, displayColor: scheme.onSurface),
       useMaterial3: true,
     );
   }

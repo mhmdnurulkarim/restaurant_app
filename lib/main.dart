@@ -5,13 +5,20 @@ import 'package:restaurant_app/data/local/local_database_service.dart';
 import 'package:restaurant_app/provider/index_nav_provider.dart';
 import 'package:restaurant_app/provider/local_database_provider.dart';
 import 'package:restaurant_app/provider/restaurant_provider.dart';
+import 'package:restaurant_app/provider/shared_preferences_provider.dart';
 import 'package:restaurant_app/screen/detail/detail_screen.dart';
 import 'package:restaurant_app/screen/main/main_screen.dart';
 import 'package:restaurant_app/screen/review/review_screen.dart';
-import 'package:restaurant_app/static/navigation_route.dart';
-import 'package:restaurant_app/style/restaurant_theme.dart';
+import 'package:restaurant_app/utils/navigation_route.dart';
+import 'package:restaurant_app/utils/restaurant_theme.dart';
+import 'package:shared_preferences/shared_preferences.dart';
 
-void main() {
+import 'data/local/shared_preferences_service.dart';
+
+Future<void> main() async {
+  WidgetsFlutterBinding.ensureInitialized();
+  final prefs = await SharedPreferences.getInstance();
+
   runApp(
     MultiProvider(
       providers: [
@@ -21,10 +28,18 @@ void main() {
         ChangeNotifierProvider(
           create: (contex) => RestaurantProvider(contex.read<ApiServices>()),
         ),
+
         Provider(create: (context) => LocalDatabaseService()),
         ChangeNotifierProvider(
           create: (context) =>
               LocalDatabaseProvider(context.read<LocalDatabaseService>()),
+        ),
+
+        Provider(create: (context) => SharedPreferencesService(prefs)),
+        ChangeNotifierProvider(
+          create: (context) => SharedPreferencesProvider(
+            context.read<SharedPreferencesService>(),
+          ),
         ),
       ],
       child: MyApp(),
@@ -35,23 +50,34 @@ void main() {
 class MyApp extends StatelessWidget {
   const MyApp({super.key});
 
+  static final ValueNotifier<ThemeMode> themeMode = ValueNotifier<ThemeMode>(
+    ThemeMode.light,
+  );
+
   @override
   Widget build(BuildContext context) {
-    return MaterialApp(
-      title: 'Restaurant App',
-      theme: RestaurantTheme.lightTheme,
-      darkTheme: RestaurantTheme.darkTheme,
-      themeMode: ThemeMode.system,
-      debugShowCheckedModeBanner: false,
-      initialRoute: NavigationRoute.mainRoute.name,
-      routes: {
-        NavigationRoute.mainRoute.name: (context) => const MainScreen(),
-        NavigationRoute.detailRoute.name: (context) => DetailScreen(
-          restaurantId: ModalRoute.of(context)?.settings.arguments as String,
-        ),
-        NavigationRoute.reviewRoute.name: (context) => ReviewScreen(
-          restaurantId: ModalRoute.of(context)?.settings.arguments as String,
-        ),
+    return ValueListenableBuilder<ThemeMode>(
+      valueListenable: themeMode,
+      builder: (context, value, child) {
+        return MaterialApp(
+          title: 'Restaurant App',
+          themeMode: value,
+          theme: RestaurantTheme.lightTheme,
+          darkTheme: RestaurantTheme.darkTheme,
+          debugShowCheckedModeBanner: false,
+          initialRoute: NavigationRoute.mainRoute.name,
+          routes: {
+            NavigationRoute.mainRoute.name: (context) => const MainScreen(),
+            NavigationRoute.detailRoute.name: (context) => DetailScreen(
+              restaurantId:
+                  ModalRoute.of(context)?.settings.arguments as String,
+            ),
+            NavigationRoute.reviewRoute.name: (context) => ReviewScreen(
+              restaurantId:
+                  ModalRoute.of(context)?.settings.arguments as String,
+            ),
+          },
+        );
       },
     );
   }

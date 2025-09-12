@@ -3,9 +3,9 @@ import 'package:provider/provider.dart';
 import 'package:restaurant_app/provider/favorite_icon_provider.dart';
 
 import '../../provider/restaurant_provider.dart';
-import '../../static/restaurant_result_state.dart';
+import '../../utils/restaurant_result_state.dart';
 import 'body_of_detail_screen_widget.dart';
-import 'favorite_icon_widget.dart';
+import '../../widgets/favorite_icon_widget.dart';
 
 class DetailScreen extends StatefulWidget {
   final String restaurantId;
