@@ -24,7 +24,7 @@ class _FavoriteScreenState extends State<FavoriteScreen> {
   @override
   Widget build(BuildContext context) {
     return Scaffold(
-      appBar: AppBar(title: const Text("Bookmark List"), centerTitle: true),
+      appBar: AppBar(title: const Text("Favorite List"), centerTitle: true),
       body: Consumer<LocalDatabaseProvider>(
         builder: (context, value, child) {
           final favoriteList = value.restaurantList ?? [];

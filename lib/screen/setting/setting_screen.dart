@@ -4,6 +4,7 @@ import 'package:provider/provider.dart';
 import '../../data/model/setting.dart';
 import '../../main.dart';
 import '../../provider/shared_preferences_provider.dart';
+import '../../utils/navigation_route.dart';
 
 class SettingScreen extends StatefulWidget {
   const SettingScreen({super.key});
@@ -23,16 +24,9 @@ class _SettingScreenState extends State<SettingScreen> {
     final sharedPreferencesProvider = context.read<SharedPreferencesProvider>();
     Future.microtask(() async {
       sharedPreferencesProvider.getSettingValue();
-      final setting = sharedPreferencesProvider.setting;
-
-      if (setting != null) {
-        MyApp.themeMode.value = setting.themeMode
-            ? ThemeMode.dark
-            : ThemeMode.light;
-        // signatureController.text = setting.signature;
-        // notificationStateProvider.notificationState =
-        //     setting.notificationEnable.isEnable;
-      }
+      // signatureController.text = setting.signature;
+      // notificationStateProvider.notificationState =
+      //     setting.notificationEnable.isEnable;
     });
   }
 
@@ -68,8 +62,8 @@ class _SettingScreenState extends State<SettingScreen> {
 
   @override
   Widget build(BuildContext context) {
-    final sharedPreferencesProvider = context.watch<SharedPreferencesProvider>();
-    final bool isDark = sharedPreferencesProvider.setting?.themeMode ?? false;
+    final prefs = context.watch<SharedPreferencesProvider>();
+    final bool isDark = prefs.setting?.themeMode ?? false;
 
     return Scaffold(
       appBar: AppBar(title: const Text('Setting'), centerTitle: true),
@@ -79,27 +73,62 @@ class _SettingScreenState extends State<SettingScreen> {
           child: Column(
             crossAxisAlignment: CrossAxisAlignment.stretch,
             children: [
-              // const NotificationField(),
-              SwitchListTile(
-                title: const Text('Dark Mode'),
-                subtitle: const Text('Aktifkan tema gelap aplikasi'),
-                value: isDark,
-                onChanged: (value) async {
-                  await sharedPreferencesProvider.saveSettingValue(
-                    Setting(themeMode: value),
-                  );
+              Card(
+                clipBehavior: Clip.antiAlias,
+                child: Builder(
+                  builder: (context) {
+                    return ListTile(
+                      leading: const Icon(Icons.dark_mode_outlined),
+                      title: const Text('Dark Mode'),
+                      subtitle: const Text('Aktifkan tema gelap aplikasi'),
+                      contentPadding: const EdgeInsets.symmetric(
+                        horizontal: 16,
+                        vertical: 8,
+                      ),
+                      trailing: Switch.adaptive(
+                        value: isDark,
+                        onChanged: (value) async {
+                          await prefs.saveSettingValue(
+                            Setting(themeMode: value),
+                          );
 
-                  MyApp.themeMode.value = value
-                      ? ThemeMode.dark
-                      : ThemeMode.light;
+                          MyApp.themeMode.value = value
+                              ? ThemeMode.dark
+                              : ThemeMode.light;
+                        },
+                      ),
+                      onTap: () async {
+                        final newValue = !isDark;
+                        await prefs.saveSettingValue(
+                          Setting(themeMode: newValue),
+                        );
 
-                  if (!mounted) return;
-                  ScaffoldMessenger.of(context).showSnackBar(
-                    SnackBar(content: Text(sharedPreferencesProvider.message)),
-                  );
-                },
-                secondary: const Icon(Icons.dark_mode),
-                contentPadding: EdgeInsets.zero,
+                        MyApp.themeMode.value = newValue
+                            ? ThemeMode.dark
+                            : ThemeMode.light;
+                      },
+                    );
+                  },
+                ),
+              ),
+              Card(
+                clipBehavior: Clip.antiAlias,
+                child: ListTile(
+                  leading: const Icon(Icons.notifications_outlined),
+                  title: const Text('Notifikasi'),
+                  subtitle: const Text('Atur preferensi notifikasi'),
+                  contentPadding: const EdgeInsets.symmetric(
+                    horizontal: 16,
+                    vertical: 8,
+                  ),
+                  trailing: const Icon(Icons.chevron_right),
+                  onTap: () {
+                    Navigator.pushNamed(
+                      context,
+                      NavigationRoute.notifRoute.name,
+                    );
+                  },
+                ),
               ),
             ],
           ),

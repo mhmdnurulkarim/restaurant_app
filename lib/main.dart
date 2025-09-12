@@ -8,7 +8,8 @@ import 'package:restaurant_app/provider/restaurant_provider.dart';
 import 'package:restaurant_app/provider/shared_preferences_provider.dart';
 import 'package:restaurant_app/screen/detail/detail_screen.dart';
 import 'package:restaurant_app/screen/main/main_screen.dart';
-import 'package:restaurant_app/screen/review/review_screen.dart';
+import 'package:restaurant_app/screen/detail/review_screen.dart';
+import 'package:restaurant_app/screen/setting/notification_field.dart';
 import 'package:restaurant_app/utils/navigation_route.dart';
 import 'package:restaurant_app/utils/restaurant_theme.dart';
 import 'package:shared_preferences/shared_preferences.dart';
@@ -18,6 +19,9 @@ import 'data/local/shared_preferences_service.dart';
 Future<void> main() async {
   WidgetsFlutterBinding.ensureInitialized();
   final prefs = await SharedPreferences.getInstance();
+
+  final isDark = prefs.getBool('MY_THEME_MODE') ?? false;
+  MyApp.themeMode.value = isDark ? ThemeMode.dark : ThemeMode.light;
 
   runApp(
     MultiProvider(
@@ -51,7 +55,7 @@ class MyApp extends StatelessWidget {
   const MyApp({super.key});
 
   static final ValueNotifier<ThemeMode> themeMode = ValueNotifier<ThemeMode>(
-    ThemeMode.light,
+    ThemeMode.system,
   );
 
   @override
@@ -76,6 +80,7 @@ class MyApp extends StatelessWidget {
               restaurantId:
                   ModalRoute.of(context)?.settings.arguments as String,
             ),
+            NavigationRoute.notifRoute.name: (context) => const NotificationField(),
           },
         );
       },
