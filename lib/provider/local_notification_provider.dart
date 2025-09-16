@@ -45,8 +45,8 @@ class LocalNotificationProvider extends ChangeNotifier {
   Future<void> scheduleDailyNotification() async {
     localNotificationService.scheduleDailyNotification(
       id: lunchReminderId,
-      title: "Daily scheduled notification title",
-      body: "This is a body of daily scheduled notification",
+      title: "Waktunya makan siang",
+      body: "Yuk cari rekomendasi restoran terdekat!",
     );
   }
 
