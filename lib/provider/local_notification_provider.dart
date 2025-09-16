@@ -2,6 +2,8 @@ import 'package:flutter/material.dart';
 import 'package:flutter_local_notifications/flutter_local_notifications.dart';
 import 'package:restaurant_app/data/local/local_notification_service.dart';
 
+import '../utils/notification_state.dart';
+
 class LocalNotificationProvider extends ChangeNotifier {
   final LocalNotificationService localNotificationService;
 
@@ -12,10 +14,19 @@ class LocalNotificationProvider extends ChangeNotifier {
 
   bool? get permission => _permission;
 
+  NotificationState _notificationState = NotificationState.enable;
+
+  NotificationState get notificationState => _notificationState;
+
   List<PendingNotificationRequest> pendingNotificationRequests = [];
 
   Future<void> requestPermissions() async {
     _permission = await localNotificationService.requestPermissions();
+    notifyListeners();
+  }
+
+  set notificationState(NotificationState value) {
+    _notificationState = value;
     notifyListeners();
   }
 
@@ -29,10 +40,12 @@ class LocalNotificationProvider extends ChangeNotifier {
     );
   }
 
-  void scheduleDailyTenAMNotification() {
+  void scheduleDailyNotification() {
     _notificationId++;
-    localNotificationService.scheduleDailyTenAMNotification(
+    localNotificationService.scheduleDailyNotification(
       id: _notificationId,
+      title: "Daily scheduled notification title",
+      body: "This is a body of daily scheduled notification",
     );
   }
 

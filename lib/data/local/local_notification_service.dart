@@ -49,17 +49,15 @@ class LocalNotificationService {
 
   Future<bool?> requestPermissions() async {
     if (defaultTargetPlatform == TargetPlatform.android) {
-      final androidImplementation = flutterLocalNotificationsPlugin
-          .resolvePlatformSpecificImplementation<
-            AndroidFlutterLocalNotificationsPlugin
-          >();
-      final requestNotificationsPermission = await androidImplementation
-          ?.requestNotificationsPermission();
       final notificationEnabled = await _isAndroidPermissionGranted();
       final requestAlarmEnabled = await _requestExactAlarmsPermission();
-      return (requestNotificationsPermission ?? false) &&
-          notificationEnabled &&
-          requestAlarmEnabled;
+
+      if (!notificationEnabled ) {
+        final requestNotificationsPermission = await _requestAndroidNotificationsPermission();
+        return requestNotificationsPermission && requestAlarmEnabled;
+      }
+
+      return notificationEnabled && requestAlarmEnabled;
     } else {
       return false;
     }
@@ -71,7 +69,7 @@ class LocalNotificationService {
     required String body,
     required String payload,
     String channelId = "1",
-    String channelName = "Simple Notification",
+    String channelName = "Restaurant Notification",
   }) async {
     final androidPlatformChannelSpecifics = AndroidNotificationDetails(
       channelId,
@@ -97,7 +95,7 @@ class LocalNotificationService {
     tz.setLocalLocation(tz.getLocation(timeZoneName));
   }
 
-  tz.TZDateTime _nextInstanceOfTenAM() {
+  tz.TZDateTime _nextInstanceOfLTZ() {
     final tz.TZDateTime now = tz.TZDateTime.now(tz.local);
     tz.TZDateTime scheduledDate = tz.TZDateTime(
       tz.local,
@@ -112,10 +110,12 @@ class LocalNotificationService {
     return scheduledDate;
   }
 
-  Future<void> scheduleDailyTenAMNotification({
+  Future<void> scheduleDailyNotification({
     required int id,
+    required String title,
+    required String body,
     String channelId = "3",
-    String channelName = "Schedule Notification",
+    String channelName = "Restaurant Schedule Notification",
   }) async {
     final androidPlatformChannelSpecifics = AndroidNotificationDetails(
       channelId,
@@ -129,12 +129,12 @@ class LocalNotificationService {
       android: androidPlatformChannelSpecifics,
     );
 
-    final datetimeSchedule = _nextInstanceOfTenAM();
+    final datetimeSchedule = _nextInstanceOfLTZ();
 
     await flutterLocalNotificationsPlugin.zonedSchedule(
       id,
-      'Daily scheduled notification title',
-      'This is a body of daily scheduled notification',
+      title,
+      body,
       datetimeSchedule,
       notificationDetails,
       androidScheduleMode: AndroidScheduleMode.exactAllowWhileIdle,

@@ -1,5 +1,6 @@
 import 'package:flutter/material.dart';
 import 'package:provider/provider.dart';
+import 'package:restaurant_app/utils/notification_state.dart';
 import 'package:restaurant_app/widgets/card_list_tile_widget.dart';
 
 import '../../data/model/setting.dart';
@@ -29,8 +30,11 @@ class _SettingScreenState extends State<SettingScreen> {
 
     Future.microtask(() async {
       _prefs.getSettingValue();
-      _localNotificationProvider.notificationState =
-          setting.notificationEnable.isEnable;
+      final setting = _prefs.setting;
+
+      if (setting == null) {
+        _localNotificationProvider.notificationState = setting!.notificationEnable.isEnable;
+      }
     });
   }
 
@@ -38,14 +42,19 @@ class _SettingScreenState extends State<SettingScreen> {
     _localNotificationProvider.showNotification();
   }
 
-  Future<void> _scheduleDailyTenAMNotification() async {
-    _localNotificationProvider.scheduleDailyTenAMNotification();
+  Future<void> _scheduleDailyNotification() async {
+    _localNotificationProvider.scheduleDailyNotification();
+  }
+
+  Future<void> _checkPendingNotificationRequests() async {
+    await _localNotificationProvider.checkPendingNotificationRequests(context);
+
+    _localNotificationProvider..cancelNotification(item.id)..checkPendingNotificationRequests(context);
   }
 
   @override
   void dispose() {
     themeModeController.dispose();
-    // signatureController.dispose();
     super.dispose();
   }
 
