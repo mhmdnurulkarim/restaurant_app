@@ -4,16 +4,17 @@ import 'package:restaurant_app/data/api/api_services.dart';
 import 'package:restaurant_app/data/local/local_database_service.dart';
 import 'package:restaurant_app/provider/index_nav_provider.dart';
 import 'package:restaurant_app/provider/local_database_provider.dart';
-import 'package:restaurant_app/provider/restaurant_provider.dart';
+import 'package:restaurant_app/provider/app_provider.dart';
+import 'package:restaurant_app/provider/local_notification_provider.dart';
 import 'package:restaurant_app/provider/shared_preferences_provider.dart';
 import 'package:restaurant_app/screen/detail/detail_screen.dart';
 import 'package:restaurant_app/screen/main/main_screen.dart';
 import 'package:restaurant_app/screen/detail/review_screen.dart';
-import 'package:restaurant_app/screen/setting/notification_field.dart';
 import 'package:restaurant_app/utils/navigation_route.dart';
-import 'package:restaurant_app/utils/restaurant_theme.dart';
+import 'package:restaurant_app/utils/app_theme.dart';
 import 'package:shared_preferences/shared_preferences.dart';
 
+import 'data/local/local_notification_service.dart';
 import 'data/local/shared_preferences_service.dart';
 
 Future<void> main() async {
@@ -30,7 +31,7 @@ Future<void> main() async {
 
         Provider(create: (context) => ApiServices()),
         ChangeNotifierProvider(
-          create: (contex) => RestaurantProvider(contex.read<ApiServices>()),
+          create: (contex) => AppProvider(contex.read<ApiServices>()),
         ),
 
         Provider(create: (context) => LocalDatabaseService()),
@@ -44,6 +45,17 @@ Future<void> main() async {
           create: (context) => SharedPreferencesProvider(
             context.read<SharedPreferencesService>(),
           ),
+        ),
+
+        Provider(
+          create: (context) => LocalNotificationService()
+            ..init()
+            ..configureLocalTimeZone(),
+        ),
+        ChangeNotifierProvider(
+          create: (context) => LocalNotificationProvider(
+            context.read<LocalNotificationService>(),
+          )..requestPermissions(),
         ),
       ],
       child: MyApp(),
@@ -66,8 +78,8 @@ class MyApp extends StatelessWidget {
         return MaterialApp(
           title: 'Restaurant App',
           themeMode: value,
-          theme: RestaurantTheme.lightTheme,
-          darkTheme: RestaurantTheme.darkTheme,
+          theme: AppTheme.lightTheme,
+          darkTheme: AppTheme.darkTheme,
           debugShowCheckedModeBanner: false,
           initialRoute: NavigationRoute.mainRoute.name,
           routes: {
@@ -80,7 +92,6 @@ class MyApp extends StatelessWidget {
               restaurantId:
                   ModalRoute.of(context)?.settings.arguments as String,
             ),
-            NavigationRoute.notifRoute.name: (context) => const NotificationField(),
           },
         );
       },

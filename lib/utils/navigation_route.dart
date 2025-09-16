@@ -1,8 +1,7 @@
 enum NavigationRoute {
   mainRoute("/main"),
   detailRoute("/detail"),
-  reviewRoute("/review"),
-  notifRoute("/notif");
+  reviewRoute("/review");
 
   const NavigationRoute(this.name);
   final String name;

@@ -1,10 +1,11 @@
 import 'package:flutter/material.dart';
 import 'package:provider/provider.dart';
+import 'package:restaurant_app/widgets/card_list_tile_widget.dart';
 
 import '../../data/model/setting.dart';
 import '../../main.dart';
+import '../../provider/local_notification_provider.dart';
 import '../../provider/shared_preferences_provider.dart';
-import '../../utils/navigation_route.dart';
 
 class SettingScreen extends StatefulWidget {
   const SettingScreen({super.key});
@@ -15,43 +16,31 @@ class SettingScreen extends StatefulWidget {
 
 class _SettingScreenState extends State<SettingScreen> {
   final themeModeController = TextEditingController();
+  late final LocalNotificationProvider _localNotificationProvider;
+  late final SharedPreferencesProvider _prefs;
 
   @override
   void initState() {
     super.initState();
 
-    // final notificationStateProvider = context.read<NotificationStateProvider>();
-    final sharedPreferencesProvider = context.read<SharedPreferencesProvider>();
+    _localNotificationProvider  = context.read<LocalNotificationProvider>();
+    _prefs = context.read<SharedPreferencesProvider>();
+    _localNotificationProvider.requestPermissions();
+
     Future.microtask(() async {
-      sharedPreferencesProvider.getSettingValue();
-      // signatureController.text = setting.signature;
-      // notificationStateProvider.notificationState =
-      //     setting.notificationEnable.isEnable;
+      _prefs.getSettingValue();
+      _localNotificationProvider.notificationState =
+          setting.notificationEnable.isEnable;
     });
   }
 
-  // void saveAction() async {
-  //   final notificationState = context
-  //       .read<NotificationStateProvider>()
-  //       .notificationState;
-  //   final isNotificationEnable = notificationState.isEnable;
-  //   final maximumPageSize =
-  //       int.tryParse(maximumPageSizeController.text) ?? defaultPageSizeNumbers;
-  //   final signature = signatureController.text;
-  //   final Setting setting = Setting(
-  //     notificationEnable: isNotificationEnable,
-  //     pageNumber: maximumPageSize,
-  //     signature: signature,
-  //   );
-  //
-  //   final scaffoldMessenger = ScaffoldMessenger.of(context);
-  //   final sharedPreferencesProvider = context.read<SharedPreferencesProvider>();
-  //   await sharedPreferencesProvider.saveSettingValue(setting);
-  //
-  //   scaffoldMessenger.showSnackBar(
-  //     SnackBar(content: Text(sharedPreferencesProvider.message)),
-  //   );
-  // }
+  Future<void> _showNotification() async {
+    _localNotificationProvider.showNotification();
+  }
+
+  Future<void> _scheduleDailyTenAMNotification() async {
+    _localNotificationProvider.scheduleDailyTenAMNotification();
+  }
 
   @override
   void dispose() {
@@ -73,63 +62,72 @@ class _SettingScreenState extends State<SettingScreen> {
           child: Column(
             crossAxisAlignment: CrossAxisAlignment.stretch,
             children: [
-              Card(
-                clipBehavior: Clip.antiAlias,
-                child: Builder(
-                  builder: (context) {
-                    return ListTile(
-                      leading: const Icon(Icons.dark_mode_outlined),
-                      title: const Text('Dark Mode'),
-                      subtitle: const Text('Aktifkan tema gelap aplikasi'),
-                      contentPadding: const EdgeInsets.symmetric(
-                        horizontal: 16,
-                        vertical: 8,
-                      ),
-                      trailing: Switch.adaptive(
-                        value: isDark,
-                        onChanged: (value) async {
-                          await prefs.saveSettingValue(
-                            Setting(themeMode: value),
-                          );
+              CardListTileWidget(
+                leading: Icons.dark_mode,
+                title: 'Dark Mode',
+                subtitle: 'Aktifkan tema gelap aplikasi',
+                trailing: Switch.adaptive(
+                  value: isDark,
+                  onChanged: (value) async {
+                    await prefs.saveSettingValue(Setting(themeMode: value));
 
-                          MyApp.themeMode.value = value
-                              ? ThemeMode.dark
-                              : ThemeMode.light;
-                        },
-                      ),
-                      onTap: () async {
-                        final newValue = !isDark;
-                        await prefs.saveSettingValue(
-                          Setting(themeMode: newValue),
-                        );
-
-                        MyApp.themeMode.value = newValue
-                            ? ThemeMode.dark
-                            : ThemeMode.light;
-                      },
-                    );
+                    MyApp.themeMode.value = value
+                        ? ThemeMode.dark
+                        : ThemeMode.light;
                   },
                 ),
+                onTap: () async {
+                  final newValue = !isDark;
+                  await prefs.saveSettingValue(Setting(themeMode: newValue));
+
+                  MyApp.themeMode.value = newValue
+                      ? ThemeMode.dark
+                      : ThemeMode.light;
+                },
               ),
-              Card(
-                clipBehavior: Clip.antiAlias,
-                child: ListTile(
-                  leading: const Icon(Icons.notifications_outlined),
-                  title: const Text('Notifikasi'),
-                  subtitle: const Text('Atur preferensi notifikasi'),
+              CardListTileWidget(
+                leading: Icons.fastfood,
+                title: 'Makan Siang',
+                subtitle: 'Aktifkan pengingat makan siang pada pukul 11.00',
+                trailing: Switch.adaptive(
+                  value: isDark,
+                  onChanged: (value) async {
+                    await prefs.saveSettingValue(Setting(themeMode: value));
+
+                    MyApp.themeMode.value = value
+                        ? ThemeMode.dark
+                        : ThemeMode.light;
+                  },
+                ),
+                onTap: () async {
+                  final newValue = !isDark;
+                  await prefs.saveSettingValue(Setting(themeMode: newValue));
+
+                  MyApp.themeMode.value = newValue
+                      ? ThemeMode.dark
+                      : ThemeMode.light;
+                },
+              ),
+          Card(
+            clipBehavior: Clip.antiAlias,
+            child: Consumer<LocalNotificationProvider>(
+              builder: (context, value, child) {
+                return ListTile(
+                  leading: Icon(Icons.thumb_up),
+                  title: Text('Rekomendasi'),
+                  subtitle: Text('Berikan rekomendasi restoran untuk makan siang'),
                   contentPadding: const EdgeInsets.symmetric(
                     horizontal: 16,
                     vertical: 8,
                   ),
                   trailing: const Icon(Icons.chevron_right),
-                  onTap: () {
-                    Navigator.pushNamed(
-                      context,
-                      NavigationRoute.notifRoute.name,
-                    );
+                  onTap: () async {
+                    await _showNotification();
                   },
-                ),
-              ),
+                );
+              },
+            ),
+          ),
             ],
           ),
         ),

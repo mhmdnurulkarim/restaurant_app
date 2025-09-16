@@ -2,8 +2,8 @@ import 'package:flutter/material.dart';
 import 'package:provider/provider.dart';
 import 'package:restaurant_app/provider/favorite_icon_provider.dart';
 
-import '../../provider/restaurant_provider.dart';
-import '../../utils/restaurant_result_state.dart';
+import '../../provider/app_provider.dart';
+import '../../utils/app_result_state.dart';
 import 'body_of_detail_screen_widget.dart';
 import '../../widgets/favorite_icon_widget.dart';
 
@@ -21,7 +21,7 @@ class _DetailScreenState extends State<DetailScreen> {
   void initState() {
     super.initState();
     Future.microtask(
-      () => context.read<RestaurantProvider>().fetchRestaurantDetail(
+      () => context.read<AppProvider>().fetchRestaurantDetail(
         widget.restaurantId,
       ),
     );
@@ -35,10 +35,10 @@ class _DetailScreenState extends State<DetailScreen> {
         actions: [
           ChangeNotifierProvider(
             create: (context) => FavoriteIconProvider(),
-            child: Consumer<RestaurantProvider>(
+            child: Consumer<AppProvider>(
               builder: (context, value, child) {
                 return switch (value.detailState) {
-                  RestaurantLoadedState(data: var restaurant) =>
+                  AppLoadedState(data: var restaurant) =>
                     FavoriteIconWidget(restaurant: restaurant),
                   _ => const SizedBox(),
                 };
@@ -47,16 +47,16 @@ class _DetailScreenState extends State<DetailScreen> {
           ),
         ],
       ),
-      body: Consumer<RestaurantProvider>(
+      body: Consumer<AppProvider>(
         builder: (context, value, child) {
           return switch (value.detailState) {
-            RestaurantNoneState() => const Center(child: Text("No Data")),
-            RestaurantLoadingState() => const Center(
+            AppNoneState() => const Center(child: Text("No Data")),
+            AppLoadingState() => const Center(
               child: CircularProgressIndicator(),
             ),
-            RestaurantLoadedState(data: var restaurant) =>
+            AppLoadedState(data: var restaurant) =>
               BodyOfDetailScreenWidget(restaurant: restaurant),
-            RestaurantErrorState(error: var message) => Center(
+            AppErrorState(error: var message) => Center(
               child: Text(message),
             ),
             _ => const SizedBox(),

@@ -4,9 +4,9 @@ import 'package:flutter/material.dart';
 import 'package:provider/provider.dart';
 import 'package:restaurant_app/widgets/restaurant_card_widget.dart';
 
-import '../../provider/restaurant_provider.dart';
+import '../../provider/app_provider.dart';
 import '../../utils/navigation_route.dart';
-import '../../utils/restaurant_result_state.dart';
+import '../../utils/app_result_state.dart';
 
 class HomeScreen extends StatefulWidget {
   const HomeScreen({super.key});
@@ -24,7 +24,7 @@ class _HomeScreenState extends State<HomeScreen> {
   void initState() {
     super.initState();
     Future.microtask(
-      () => context.read<RestaurantProvider>().fetchRestaurantList(),
+      () => context.read<AppProvider>().fetchRestaurantList(),
     );
   }
 
@@ -39,7 +39,7 @@ class _HomeScreenState extends State<HomeScreen> {
   void _onQueryChanged(String query) {
     _debounce?.cancel();
     _debounce = Timer(const Duration(milliseconds: 350), () {
-      final provider = context.read<RestaurantProvider>();
+      final provider = context.read<AppProvider>();
       final q = query.trim();
       if (q.isEmpty) {
         provider.fetchRestaurantList();
@@ -64,9 +64,9 @@ class _HomeScreenState extends State<HomeScreen> {
               onSubmitted: (value) {
                 final query = value.trim();
                 if (query.isEmpty) {
-                  context.read<RestaurantProvider>().fetchRestaurantList();
+                  context.read<AppProvider>().fetchRestaurantList();
                 } else {
-                  context.read<RestaurantProvider>().searchRestaurant(query);
+                  context.read<AppProvider>().searchRestaurant(query);
                 }
               },
               textInputAction: TextInputAction.search,
@@ -81,17 +81,17 @@ class _HomeScreenState extends State<HomeScreen> {
             ),
           ),
           Expanded(
-            child: Consumer<RestaurantProvider>(
+            child: Consumer<AppProvider>(
               builder: (context, value, child) {
                 return switch (value.listState) {
-                  RestaurantNoneState() => const Center(child: Text("No Data")),
-                  RestaurantLoadingState() => const Center(
+                  AppNoneState() => const Center(child: Text("No Data")),
+                  AppLoadingState() => const Center(
                     child: CircularProgressIndicator(),
                   ),
-                  RestaurantErrorState(error: var message) => Center(
+                  AppErrorState(error: var message) => Center(
                     child: Text(message),
                   ),
-                  RestaurantLoadedState(data: var restaurantList) =>
+                  AppLoadedState(data: var restaurantList) =>
                     restaurantList.isEmpty
                         ? const Center(child: Text("No suitable restaurants"))
                         : ListView.builder(

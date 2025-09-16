@@ -1,11 +1,11 @@
 class Setting {
   final bool themeMode;
-  // final bool notificationEnable;
+  final bool notificationEnable;
   // final String signature;
 
   Setting({
     required this.themeMode,
-    // required this.notificationEnable,
+    required this.notificationEnable,
     // required this.signature,
   });
 

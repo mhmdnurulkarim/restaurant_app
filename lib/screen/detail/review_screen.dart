@@ -3,8 +3,8 @@ import 'package:provider/provider.dart';
 import 'package:restaurant_app/widgets/restaurant_card_widget.dart';
 
 import '../../data/model/restaurant.dart';
-import '../../provider/restaurant_provider.dart';
-import '../../utils/restaurant_result_state.dart';
+import '../../provider/app_provider.dart';
+import '../../utils/app_result_state.dart';
 
 class ReviewScreen extends StatefulWidget {
   final String restaurantId;
@@ -28,11 +28,11 @@ class _ReviewScreenState extends State<ReviewScreen> {
 
   @override
   Widget build(BuildContext context) {
-    final provider = context.watch<RestaurantProvider>();
+    final provider = context.watch<AppProvider>();
     final detailState = provider.detailState;
 
     Widget header = const SizedBox.shrink();
-    if (detailState is RestaurantLoadedState<Restaurant>) {
+    if (detailState is AppLoadedState<Restaurant>) {
       header = RestaurantCard(restaurant: detailState.data, onTap: () {});
     }
 
@@ -95,7 +95,7 @@ class _ReviewScreenState extends State<ReviewScreen> {
                       }
 
                       await context
-                          .read<RestaurantProvider>()
+                          .read<AppProvider>()
                           .postRestaurantReview(
                             widget.restaurantId,
                             name,
@@ -103,10 +103,10 @@ class _ReviewScreenState extends State<ReviewScreen> {
                           );
 
                       final state = context
-                          .read<RestaurantProvider>()
+                          .read<AppProvider>()
                           .detailState;
                       if (!mounted) return;
-                      if (state is RestaurantErrorState<Restaurant>) {
+                      if (state is AppErrorState<Restaurant>) {
                         ScaffoldMessenger.of(
                           context,
                         ).showSnackBar(SnackBar(content: Text(state.error)));
