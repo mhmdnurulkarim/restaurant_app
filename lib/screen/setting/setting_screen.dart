@@ -32,24 +32,10 @@ class _SettingScreenState extends State<SettingScreen> {
       _prefs.getSettingValue();
       final setting = _prefs.setting;
 
-      if (setting == null) {
-        _localNotificationProvider.notificationState = setting!.notificationEnable.isEnable;
+      if (setting != null) {
+        _localNotificationProvider.notificationState = setting.notificationEnable.isEnable;
       }
     });
-  }
-
-  Future<void> _showNotification() async {
-    _localNotificationProvider.showNotification();
-  }
-
-  Future<void> _scheduleDailyNotification() async {
-    _localNotificationProvider.scheduleDailyNotification();
-  }
-
-  Future<void> _checkPendingNotificationRequests() async {
-    await _localNotificationProvider.checkPendingNotificationRequests(context);
-
-    _localNotificationProvider..cancelNotification(item.id)..checkPendingNotificationRequests(context);
   }
 
   @override
@@ -61,7 +47,9 @@ class _SettingScreenState extends State<SettingScreen> {
   @override
   Widget build(BuildContext context) {
     final prefs = context.watch<SharedPreferencesProvider>();
-    final bool isDark = prefs.setting?.themeMode ?? false;
+    final current = prefs.setting ?? Setting.defaults();
+    final bool isDark = current.themeMode;
+    final bool lunchEnabled = current.notificationEnable;
 
     return Scaffold(
       appBar: AppBar(title: const Text('Setting'), centerTitle: true),
@@ -78,20 +66,16 @@ class _SettingScreenState extends State<SettingScreen> {
                 trailing: Switch.adaptive(
                   value: isDark,
                   onChanged: (value) async {
-                    await prefs.saveSettingValue(Setting(themeMode: value));
-
-                    MyApp.themeMode.value = value
-                        ? ThemeMode.dark
-                        : ThemeMode.light;
+                    final merged = current.copyWith(themeMode: value);
+                    await prefs.saveSettingValue(merged);
+                    MyApp.themeMode.value = value ? ThemeMode.dark : ThemeMode.light;
                   },
                 ),
                 onTap: () async {
                   final newValue = !isDark;
-                  await prefs.saveSettingValue(Setting(themeMode: newValue));
-
-                  MyApp.themeMode.value = newValue
-                      ? ThemeMode.dark
-                      : ThemeMode.light;
+                  final merged = current.copyWith(themeMode: newValue);
+                  await prefs.saveSettingValue(merged);
+                  MyApp.themeMode.value = newValue ? ThemeMode.dark : ThemeMode.light;
                 },
               ),
               CardListTileWidget(
@@ -99,22 +83,26 @@ class _SettingScreenState extends State<SettingScreen> {
                 title: 'Makan Siang',
                 subtitle: 'Aktifkan pengingat makan siang pada pukul 11.00',
                 trailing: Switch.adaptive(
-                  value: isDark,
+                  value: lunchEnabled,
                   onChanged: (value) async {
-                    await prefs.saveSettingValue(Setting(themeMode: value));
-
-                    MyApp.themeMode.value = value
-                        ? ThemeMode.dark
-                        : ThemeMode.light;
+                    if (value) {
+                      await _localNotificationProvider.scheduleDailyNotification();
+                    } else {
+                      await _localNotificationProvider.cancelLunchReminder();
+                    }
+                    final merged = current.copyWith(notificationEnable: value);
+                    await prefs.saveSettingValue(merged);
                   },
                 ),
                 onTap: () async {
-                  final newValue = !isDark;
-                  await prefs.saveSettingValue(Setting(themeMode: newValue));
-
-                  MyApp.themeMode.value = newValue
-                      ? ThemeMode.dark
-                      : ThemeMode.light;
+                  final newValue = !lunchEnabled;
+                  if (newValue) {
+                    await _localNotificationProvider.scheduleDailyNotification();
+                  } else {
+                    await _localNotificationProvider.cancelLunchReminder();
+                  }
+                  final merged = current.copyWith(notificationEnable: newValue);
+                  await prefs.saveSettingValue(merged);
                 },
               ),
           Card(
@@ -131,7 +119,7 @@ class _SettingScreenState extends State<SettingScreen> {
                   ),
                   trailing: const Icon(Icons.chevron_right),
                   onTap: () async {
-                    await _showNotification();
+                    await _localNotificationProvider.showNotification();
                   },
                 );
               },

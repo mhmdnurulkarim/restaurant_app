@@ -7,6 +7,8 @@ class Setting {
     required this.notificationEnable,
   });
 
+  factory Setting.defaults() => Setting(themeMode: false, notificationEnable: false);
+
   Setting copyWith({
     bool? themeMode,
     bool? notificationEnable,

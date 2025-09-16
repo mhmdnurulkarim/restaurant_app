@@ -18,19 +18,21 @@ class LocalNotificationProvider extends ChangeNotifier {
 
   NotificationState get notificationState => _notificationState;
 
+  set notificationState(NotificationState value) {
+    _notificationState = value;
+    notifyListeners();
+  }
+
   List<PendingNotificationRequest> pendingNotificationRequests = [];
+
+  static const int lunchReminderId = 1100;
 
   Future<void> requestPermissions() async {
     _permission = await localNotificationService.requestPermissions();
     notifyListeners();
   }
 
-  set notificationState(NotificationState value) {
-    _notificationState = value;
-    notifyListeners();
-  }
-
-  void showNotification() {
+  Future<void> showNotification() async {
     _notificationId++;
     localNotificationService.showNotification(
       id: _notificationId,
@@ -40,10 +42,9 @@ class LocalNotificationProvider extends ChangeNotifier {
     );
   }
 
-  void scheduleDailyNotification() {
-    _notificationId++;
+  Future<void> scheduleDailyNotification() async {
     localNotificationService.scheduleDailyNotification(
-      id: _notificationId,
+      id: lunchReminderId,
       title: "Daily scheduled notification title",
       body: "This is a body of daily scheduled notification",
     );
@@ -57,5 +58,9 @@ class LocalNotificationProvider extends ChangeNotifier {
 
   Future<void> cancelNotification(int id) async {
     await localNotificationService.cancelNotification(id);
+  }
+
+  Future<void> cancelLunchReminder() async {
+    await localNotificationService.cancelNotification(lunchReminderId);
   }
 }

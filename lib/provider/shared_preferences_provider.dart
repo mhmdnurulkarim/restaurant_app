@@ -27,7 +27,7 @@ class SharedPreferencesProvider extends ChangeNotifier {
     notifyListeners();
   }
 
-  void getSettingValue() {
+  Setting? getSettingValue() {
     try {
       _setting = _service.getSettingValue();
       _message = "Data successfully retrieved";
@@ -35,5 +35,6 @@ class SharedPreferencesProvider extends ChangeNotifier {
       _message = "Failed to get your data";
     }
     notifyListeners();
+    return _setting;
   }
 }
