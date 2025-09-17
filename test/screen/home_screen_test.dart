@@ -3,46 +3,13 @@ import 'package:flutter_test/flutter_test.dart';
 import 'package:mocktail/mocktail.dart';
 import 'package:provider/provider.dart';
 import 'package:restaurant_app/data/api/api_services.dart';
-import 'package:restaurant_app/data/model/restaurant.dart';
 import 'package:restaurant_app/data/model/restaurant_response.dart';
 import 'package:restaurant_app/provider/app_provider.dart';
 import 'package:restaurant_app/screen/home/home_screen.dart';
 
+import '../dummy_restaurant.dart';
+
 class MockApiServices extends Mock implements ApiServices {}
-
-Restaurant dummyResto1() => Restaurant(
-  id: 'rqdv5juczeskfw1e867',
-  name: 'Melting Pot',
-  description: 'Fine dining',
-  city: 'Medan',
-  address: 'Jl. Mawar',
-  pictureId: '14',
-  categories: [Category(name: 'Indonesia')],
-  menus: Menus(
-    foods: [Category(name: 'Nasi')],
-    drinks: [Category(name: 'Teh')],
-  ),
-  rating: 4.5,
-  customerReviews: const [],
-  favorite: 0,
-);
-
-Restaurant dummyResto2() => Restaurant(
-  id: 's1knt6za9kkfw1e867',
-  name: 'Kafe Kita',
-  description: 'Fine dining',
-  city: 'Gorontalo',
-  address: 'Jl. Mawar',
-  pictureId: '25',
-  categories: [Category(name: 'Indonesia')],
-  menus: Menus(
-    foods: [Category(name: 'Nasi')],
-    drinks: [Category(name: 'Teh')],
-  ),
-  rating: 4.0,
-  customerReviews: const [],
-  favorite: 0,
-);
 
 Widget _wrap(Widget child, ApiServices api) {
   return MaterialApp(
@@ -74,7 +41,7 @@ void main() {
     expect(find.text('Kafe Kita'), findsOneWidget);
   });
 
-  testWidgets('Search dengan onChanged (debounce)', (tester) async {
+  testWidgets('Search dengan onChanged', (tester) async {
     when(() => api.getRestaurantList()).thenAnswer(
       (_) async => RestaurantListResponse(
         error: false,

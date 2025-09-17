@@ -28,14 +28,13 @@ class LocalDatabaseProvider extends ChangeNotifier {
 
       if (isError) {
         _message = "Failed to save restaurant.";
-        notifyListeners();
       } else {
         _message = "Restaurant has been saved to favorites.";
-        notifyListeners();
       }
     } catch (e) {
       _message = "Failed to save restaurant.";
       log(e.toString(), name: "ERROR_LocalDatabaseProvider", level: 1000);
+    } finally {
       notifyListeners();
     }
   }

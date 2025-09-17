@@ -52,12 +52,17 @@ class _HomeScreenState extends State<HomeScreen> {
   @override
   Widget build(BuildContext context) {
     return Scaffold(
-      appBar: AppBar(title: const Text("Restaurant App"), centerTitle: true),
+      appBar: AppBar(
+        key: const Key("home_appbar"),
+        title: const Text("Restaurant App"),
+        centerTitle: true,
+      ),
       body: Column(
         children: [
           Padding(
             padding: const EdgeInsets.fromLTRB(16, 12, 16, 8),
             child: TextField(
+              key: const Key("search_field"),
               controller: _controller,
               focusNode: _focusNode,
               onChanged: _onQueryChanged,
@@ -82,7 +87,7 @@ class _HomeScreenState extends State<HomeScreen> {
           ),
           Expanded(
             child: Consumer<AppProvider>(
-              builder: (context, value, child) {
+              builder: (_, value, _) {
                 return switch (value.listState) {
                   AppNoneState() => const Center(child: Text("No Data")),
                   AppLoadingState() => const Center(
@@ -104,6 +109,7 @@ class _HomeScreenState extends State<HomeScreen> {
                                   vertical: 8,
                                 ),
                                 child: RestaurantCard(
+                                  key: Key("restaurant_card"),
                                   restaurant: restaurant,
                                   onTap: () {
                                     Navigator.pushNamed(

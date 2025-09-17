@@ -40,7 +40,7 @@ class RestaurantCard extends StatelessWidget {
                         'https://restaurant-api.dicoding.dev/images/medium/${restaurant.pictureId}',
                         fit: BoxFit.cover,
                         cacheWidth: 300,
-                        loadingBuilder: (context, child, progress) {
+                        loadingBuilder: (_, child, progress) {
                           if (progress == null) return child;
                           return Center(
                             child: CircularProgressIndicator(
@@ -52,7 +52,7 @@ class RestaurantCard extends StatelessWidget {
                             ),
                           );
                         },
-                        errorBuilder: (context, _, __) => Container(
+                        errorBuilder: (_, _, __) => Container(
                           color: Colors.grey.shade300,
                           alignment: Alignment.center,
                           child: const Icon(Icons.broken_image_outlined),

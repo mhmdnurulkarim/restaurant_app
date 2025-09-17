@@ -39,9 +39,14 @@ class BodyOfDetailScreenWidget extends StatelessWidget {
                   child: Column(
                     crossAxisAlignment: CrossAxisAlignment.start,
                     children: [
-                      Text(restaurant.name, style: textTheme.headlineSmall),
+                      Text(
+                        key: const Key("restaurant_name"),
+                        restaurant.name,
+                        style: textTheme.headlineSmall,
+                      ),
                       const SizedBox(height: 4),
                       Text(
+                        key: const Key("restaurant_address"),
                         restaurant.address,
                         style: textTheme.labelLarge,
                         maxLines: 2,
@@ -91,12 +96,12 @@ class BodyOfDetailScreenWidget extends StatelessWidget {
               height: 48,
               child: ListView.builder(
                 scrollDirection: Axis.horizontal,
-                itemCount: restaurant.menus.foods.length,
-                itemBuilder: (context, index) {
-                  final item = restaurant.menus.foods[index].name;
+                itemCount: restaurant.menu.foods.length,
+                itemBuilder: (_, index) {
+                  final item = restaurant.menu.foods[index].name;
                   return Padding(
                     padding: EdgeInsets.only(
-                      right: index == restaurant.menus.foods.length - 1 ? 0 : 8,
+                      right: index == restaurant.menu.foods.length - 1 ? 0 : 8,
                     ),
                     child: Chip(label: Text(item)),
                   );
@@ -110,12 +115,12 @@ class BodyOfDetailScreenWidget extends StatelessWidget {
               height: 48,
               child: ListView.builder(
                 scrollDirection: Axis.horizontal,
-                itemCount: restaurant.menus.drinks.length,
-                itemBuilder: (context, index) {
-                  final item = restaurant.menus.drinks[index].name;
+                itemCount: restaurant.menu.drinks.length,
+                itemBuilder: (_, index) {
+                  final item = restaurant.menu.drinks[index].name;
                   return Padding(
                     padding: EdgeInsets.only(
-                      right: index == restaurant.menus.drinks.length - 1
+                      right: index == restaurant.menu.drinks.length - 1
                           ? 0
                           : 8,
                     ),
@@ -130,10 +135,10 @@ class BodyOfDetailScreenWidget extends StatelessWidget {
             ListView.separated(
               shrinkWrap: true,
               physics: const NeverScrollableScrollPhysics(),
-              itemCount: restaurant.customerReviews.length,
+              itemCount: restaurant.customerReview.length,
               separatorBuilder: (_, __) => const SizedBox(height: 8),
-              itemBuilder: (context, index) {
-                final review = restaurant.customerReviews[index];
+              itemBuilder: (_, index) {
+                final review = restaurant.customerReview[index];
                 return Card(
                   clipBehavior: Clip.antiAlias,
                   child: Padding(

@@ -26,7 +26,7 @@ class _FavoriteScreenState extends State<FavoriteScreen> {
     return Scaffold(
       appBar: AppBar(title: const Text("Favorite List"), centerTitle: true),
       body: Consumer<LocalDatabaseProvider>(
-        builder: (context, value, child) {
+        builder: (_, value, _) {
           final favoriteList = value.restaurantList ?? [];
 
           if (favoriteList.isEmpty) {
@@ -40,7 +40,7 @@ class _FavoriteScreenState extends State<FavoriteScreen> {
 
           return ListView.builder(
             itemCount: favoriteList.length,
-            itemBuilder: (context, index) {
+            itemBuilder: (_, index) {
               final restaurant = favoriteList[index];
 
               return Dismissible(

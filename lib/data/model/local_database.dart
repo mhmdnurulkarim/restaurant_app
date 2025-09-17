@@ -12,10 +12,10 @@ extension RestaurantDb on Restaurant {
       "address": address,
       "pictureId": pictureId,
       "categories": jsonEncode(categories.map((e) => e.toJson()).toList()),
-      "menus": jsonEncode(menus.toJson()),
+      "menus": jsonEncode(menu.toJson()),
       "rating": rating,
       "customerReviews": jsonEncode(
-        customerReviews.map((e) => e.toJson()).toList(),
+        customerReview.map((e) => e.toJson()).toList(),
       ),
       "favorite": favorite,
     };
@@ -36,8 +36,8 @@ extension RestaurantDb on Restaurant {
       categories: (jsonDecode(categoriesJson) as List)
           .map((x) => Category.fromJson(x as Map<String, dynamic>))
           .toList(),
-      menus: Menus.fromJson(jsonDecode(menusJson) as Map<String, dynamic>),
-      customerReviews: (jsonDecode(reviewsJson) as List)
+      menu: Menu.fromJson(jsonDecode(menusJson) as Map<String, dynamic>),
+      customerReview: (jsonDecode(reviewsJson) as List)
           .map((x) => CustomerReview.fromJson(x as Map<String, dynamic>))
           .toList(),
       rating: (row['rating'] as num?)?.toDouble() ?? 0.0,

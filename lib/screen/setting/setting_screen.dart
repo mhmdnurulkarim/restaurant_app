@@ -115,7 +115,7 @@ class _SettingScreenState extends State<SettingScreen> {
               Card(
                 clipBehavior: Clip.antiAlias,
                 child: Consumer<LocalNotificationProvider>(
-                  builder: (context, value, child) {
+                  builder: (_, _, _) {
                     return ListTile(
                       leading: Icon(Icons.thumb_up),
                       title: Text('Rekomendasi'),

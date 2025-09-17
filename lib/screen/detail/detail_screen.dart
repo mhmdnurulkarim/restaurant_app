@@ -34,7 +34,7 @@ class _DetailScreenState extends State<DetailScreen> {
           ChangeNotifierProvider(
             create: (context) => FavoriteIconProvider(),
             child: Consumer<AppProvider>(
-              builder: (context, value, child) {
+              builder: (_, value, _) {
                 return switch (value.detailState) {
                   AppLoadedState(data: var restaurant) => FavoriteIconWidget(
                     restaurant: restaurant,
@@ -47,7 +47,7 @@ class _DetailScreenState extends State<DetailScreen> {
         ],
       ),
       body: Consumer<AppProvider>(
-        builder: (context, value, child) {
+        builder: (_, value, _) {
           return switch (value.detailState) {
             AppNoneState() => const Center(child: Text("No Data")),
             AppLoadingState() => const Center(

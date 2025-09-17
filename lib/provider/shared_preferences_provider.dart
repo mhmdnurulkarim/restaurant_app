@@ -23,8 +23,9 @@ class SharedPreferencesProvider extends ChangeNotifier {
       _message = "Your data is saved";
     } catch (e) {
       _message = "Failed to save your data";
+    } finally {
+      notifyListeners();
     }
-    notifyListeners();
   }
 
   void getSettingValue() {
@@ -33,7 +34,8 @@ class SharedPreferencesProvider extends ChangeNotifier {
       _message = "Data successfully retrieved";
     } catch (e) {
       _message = "Failed to get your data";
+    } finally {
+      notifyListeners();
     }
-    notifyListeners();
   }
 }

@@ -6,9 +6,9 @@ class Restaurant {
   String address;
   String pictureId;
   List<Category> categories;
-  Menus menus;
+  Menu menu;
   double rating;
-  List<CustomerReview> customerReviews;
+  List<CustomerReview> customerReview;
   int favorite;
 
   Restaurant({
@@ -19,9 +19,9 @@ class Restaurant {
     required this.address,
     required this.pictureId,
     required this.categories,
-    required this.menus,
+    required this.menu,
     required this.rating,
-    required this.customerReviews,
+    required this.customerReview,
     required this.favorite,
   });
 
@@ -36,10 +36,10 @@ class Restaurant {
       categories: List<Category>.from(
         json["categories"]?.map((x) => Category.fromJson(x)) ?? [],
       ),
-      menus: json["menus"] != null
-          ? Menus.fromJson(json["menus"])
-          : Menus(foods: [], drinks: []),
-      customerReviews: List<CustomerReview>.from(
+      menu: json["menus"] != null
+          ? Menu.fromJson(json["menus"])
+          : Menu(foods: [], drinks: []),
+      customerReview: List<CustomerReview>.from(
         json["customerReviews"]?.map((x) => CustomerReview.fromJson(x)) ?? [],
       ),
       rating: (json["rating"] as num?)!.toDouble(),
@@ -56,10 +56,10 @@ class Restaurant {
       "address": address,
       "pictureId": pictureId,
       "categories": List<dynamic>.from(categories.map((x) => x.toJson())),
-      "menus": menus.toJson(),
+      "menus": menu.toJson(),
       "rating": rating,
       "customerReviews": List<dynamic>.from(
-        customerReviews.map((x) => x.toJson()),
+        customerReview.map((x) => x.toJson()),
       ),
       "favorite": favorite,
     };
@@ -104,14 +104,14 @@ class CustomerReview {
   }
 }
 
-class Menus {
+class Menu {
   List<Category> foods;
   List<Category> drinks;
 
-  Menus({required this.foods, required this.drinks});
+  Menu({required this.foods, required this.drinks});
 
-  factory Menus.fromJson(Map<String, dynamic> json) {
-    return Menus(
+  factory Menu.fromJson(Map<String, dynamic> json) {
+    return Menu(
       foods: List<Category>.from(
         json["foods"].map((x) => Category.fromJson(x)) ?? [],
       ),
