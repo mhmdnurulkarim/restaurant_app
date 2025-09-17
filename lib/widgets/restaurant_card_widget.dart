@@ -15,7 +15,7 @@ class RestaurantCard extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     final textTheme = Theme.of(context).textTheme;
-    final iconColor = Theme.of(context).colorScheme.onSurface.withOpacity(0.6);
+    final iconColor = Theme.of(context).colorScheme.onSurface;
 
     return GestureDetector(
       onTap: onTap,
@@ -84,9 +84,7 @@ class RestaurantCard extends StatelessWidget {
                             child: Text(
                               restaurant.city,
                               style: textTheme.bodyMedium?.copyWith(
-                                color: Theme.of(
-                                  context,
-                                ).colorScheme.onSurface.withOpacity(0.8),
+                                color: Theme.of(context).colorScheme.onSurface,
                               ),
                               maxLines: 1,
                               overflow: TextOverflow.ellipsis,

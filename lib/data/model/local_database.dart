@@ -14,7 +14,9 @@ extension RestaurantDb on Restaurant {
       "categories": jsonEncode(categories.map((e) => e.toJson()).toList()),
       "menus": jsonEncode(menus.toJson()),
       "rating": rating,
-      "customerReviews": jsonEncode(customerReviews.map((e) => e.toJson()).toList()),
+      "customerReviews": jsonEncode(
+        customerReviews.map((e) => e.toJson()).toList(),
+      ),
       "favorite": favorite,
     };
   }

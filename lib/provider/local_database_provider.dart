@@ -44,10 +44,10 @@ class LocalDatabaseProvider extends ChangeNotifier {
     try {
       _restaurantList = await databaseService.getItemAll();
       _message = "All favorite restaurants loaded.";
-      notifyListeners();
     } catch (e) {
       _message = "Failed to load favorite restaurants.";
       log(e.toString(), name: "ERROR_LocalDatabaseProvider", level: 1000);
+    } finally {
       notifyListeners();
     }
   }
@@ -56,10 +56,10 @@ class LocalDatabaseProvider extends ChangeNotifier {
     try {
       _restaurant = await databaseService.getItemById(id);
       _message = "Restaurant details loaded.";
-      notifyListeners();
     } catch (e) {
       _message = "Failed to load restaurant details.";
       log(e.toString(), name: "ERROR_LocalDatabaseProvider", level: 1000);
+    } finally {
       notifyListeners();
     }
   }
@@ -68,10 +68,10 @@ class LocalDatabaseProvider extends ChangeNotifier {
     try {
       await databaseService.removeItem(id);
       _message = "Restaurant has been removed from favorites.";
-      notifyListeners();
     } catch (e) {
       _message = "Failed to remove restaurant.";
       log(e.toString(), name: "ERROR_LocalDatabaseProvider", level: 1000);
+    } finally {
       notifyListeners();
     }
   }

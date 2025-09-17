@@ -163,7 +163,7 @@ class BodyOfDetailScreenWidget extends StatelessWidget {
               },
               icon: Icon(
                 Icons.rate_review_outlined,
-                color: Theme.of(context).colorScheme.onSurface.withOpacity(0.6),
+                color: Theme.of(context).colorScheme.onSurface,
               ),
               label: Text('Add Review', style: textTheme.bodyMedium),
               style: ElevatedButton.styleFrom(

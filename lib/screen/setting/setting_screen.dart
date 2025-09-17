@@ -24,7 +24,7 @@ class _SettingScreenState extends State<SettingScreen> {
   void initState() {
     super.initState();
 
-    _localNotificationProvider  = context.read<LocalNotificationProvider>();
+    _localNotificationProvider = context.read<LocalNotificationProvider>();
     _prefs = context.read<SharedPreferencesProvider>();
     _localNotificationProvider.requestPermissions();
 
@@ -33,7 +33,8 @@ class _SettingScreenState extends State<SettingScreen> {
       final setting = _prefs.setting;
 
       if (setting != null) {
-        _localNotificationProvider.notificationState = setting.notificationEnable.isEnable;
+        _localNotificationProvider.notificationState =
+            setting.notificationEnable.isEnable;
       }
     });
   }
@@ -68,14 +69,18 @@ class _SettingScreenState extends State<SettingScreen> {
                   onChanged: (value) async {
                     final merged = current.copyWith(themeMode: value);
                     await prefs.saveSettingValue(merged);
-                    MyApp.themeMode.value = value ? ThemeMode.dark : ThemeMode.light;
+                    MyApp.themeMode.value = value
+                        ? ThemeMode.dark
+                        : ThemeMode.light;
                   },
                 ),
                 onTap: () async {
                   final newValue = !isDark;
                   final merged = current.copyWith(themeMode: newValue);
                   await prefs.saveSettingValue(merged);
-                  MyApp.themeMode.value = newValue ? ThemeMode.dark : ThemeMode.light;
+                  MyApp.themeMode.value = newValue
+                      ? ThemeMode.dark
+                      : ThemeMode.light;
                 },
               ),
               CardListTileWidget(
@@ -86,7 +91,8 @@ class _SettingScreenState extends State<SettingScreen> {
                   value: lunchEnabled,
                   onChanged: (value) async {
                     if (value) {
-                      await _localNotificationProvider.scheduleDailyNotification();
+                      await _localNotificationProvider
+                          .scheduleDailyNotification();
                     } else {
                       await _localNotificationProvider.cancelLunchReminder();
                     }
@@ -97,7 +103,8 @@ class _SettingScreenState extends State<SettingScreen> {
                 onTap: () async {
                   final newValue = !lunchEnabled;
                   if (newValue) {
-                    await _localNotificationProvider.scheduleDailyNotification();
+                    await _localNotificationProvider
+                        .scheduleDailyNotification();
                   } else {
                     await _localNotificationProvider.cancelLunchReminder();
                   }
@@ -105,26 +112,28 @@ class _SettingScreenState extends State<SettingScreen> {
                   await prefs.saveSettingValue(merged);
                 },
               ),
-          Card(
-            clipBehavior: Clip.antiAlias,
-            child: Consumer<LocalNotificationProvider>(
-              builder: (context, value, child) {
-                return ListTile(
-                  leading: Icon(Icons.thumb_up),
-                  title: Text('Rekomendasi'),
-                  subtitle: Text('Berikan rekomendasi restoran untuk makan siang'),
-                  contentPadding: const EdgeInsets.symmetric(
-                    horizontal: 16,
-                    vertical: 8,
-                  ),
-                  trailing: const Icon(Icons.chevron_right),
-                  onTap: () async {
-                    await _localNotificationProvider.showNotification();
+              Card(
+                clipBehavior: Clip.antiAlias,
+                child: Consumer<LocalNotificationProvider>(
+                  builder: (context, value, child) {
+                    return ListTile(
+                      leading: Icon(Icons.thumb_up),
+                      title: Text('Rekomendasi'),
+                      subtitle: Text(
+                        'Berikan rekomendasi restoran untuk makan siang',
+                      ),
+                      contentPadding: const EdgeInsets.symmetric(
+                        horizontal: 16,
+                        vertical: 8,
+                      ),
+                      trailing: const Icon(Icons.chevron_right),
+                      onTap: () async {
+                        await _localNotificationProvider.showNotification();
+                      },
+                    );
                   },
-                );
-              },
-            ),
-          ),
+                ),
+              ),
             ],
           ),
         ),

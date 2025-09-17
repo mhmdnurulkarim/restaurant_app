@@ -51,8 +51,8 @@ class LocalNotificationProvider extends ChangeNotifier {
   }
 
   Future<void> checkPendingNotificationRequests(BuildContext context) async {
-    pendingNotificationRequests =
-    await localNotificationService.pendingNotificationRequests();
+    pendingNotificationRequests = await localNotificationService
+        .pendingNotificationRequests();
     notifyListeners();
   }
 

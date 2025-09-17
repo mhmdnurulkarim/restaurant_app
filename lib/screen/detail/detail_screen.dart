@@ -20,11 +20,9 @@ class _DetailScreenState extends State<DetailScreen> {
   @override
   void initState() {
     super.initState();
-    Future.microtask(
-      () => context.read<AppProvider>().fetchRestaurantDetail(
-        widget.restaurantId,
-      ),
-    );
+    final app = context.read<AppProvider>();
+
+    Future.microtask(() => app.fetchRestaurantDetail(widget.restaurantId));
   }
 
   @override
@@ -38,8 +36,9 @@ class _DetailScreenState extends State<DetailScreen> {
             child: Consumer<AppProvider>(
               builder: (context, value, child) {
                 return switch (value.detailState) {
-                  AppLoadedState(data: var restaurant) =>
-                    FavoriteIconWidget(restaurant: restaurant),
+                  AppLoadedState(data: var restaurant) => FavoriteIconWidget(
+                    restaurant: restaurant,
+                  ),
                   _ => const SizedBox(),
                 };
               },
@@ -54,12 +53,10 @@ class _DetailScreenState extends State<DetailScreen> {
             AppLoadingState() => const Center(
               child: CircularProgressIndicator(),
             ),
-            AppLoadedState(data: var restaurant) =>
-              BodyOfDetailScreenWidget(restaurant: restaurant),
-            AppErrorState(error: var message) => Center(
-              child: Text(message),
+            AppLoadedState(data: var restaurant) => BodyOfDetailScreenWidget(
+              restaurant: restaurant,
             ),
-            _ => const SizedBox(),
+            AppErrorState(error: var message) => Center(child: Text(message)),
           };
         },
       ),

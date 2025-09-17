@@ -16,9 +16,9 @@ class _FavoriteScreenState extends State<FavoriteScreen> {
   @override
   void initState() {
     super.initState();
-    Future.microtask(() {
-      context.read<LocalDatabaseProvider>().loadAllRestaurantValue();
-    });
+    final database = context.read<LocalDatabaseProvider>();
+
+    Future.microtask(() => database.loadAllRestaurantValue());
   }
 
   @override
@@ -83,6 +83,7 @@ class _FavoriteScreenState extends State<FavoriteScreen> {
                         ? provider.message
                         : '"${restaurant.name}" has been removed from favorites.';
 
+                    if (!context.mounted) return;
                     ScaffoldMessenger.of(
                       context,
                     ).showSnackBar(SnackBar(content: Text(message)));

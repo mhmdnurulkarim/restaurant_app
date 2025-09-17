@@ -2,7 +2,7 @@ import 'package:flutter_test/flutter_test.dart';
 import 'package:mocktail/mocktail.dart';
 import 'package:restaurant_app/data/api/api_services.dart';
 import 'package:restaurant_app/data/model/restaurant.dart';
-import 'package:restaurant_app/data/model/restaurant_respponse.dart';
+import 'package:restaurant_app/data/model/restaurant_response.dart';
 import 'package:restaurant_app/provider/app_provider.dart';
 import 'package:restaurant_app/utils/app_result_state.dart';
 
@@ -17,7 +17,7 @@ void main() {
     provider = AppProvider(api);
   });
 
-  Restaurant _dummyResto() => Restaurant(
+  Restaurant dummyResto() => Restaurant(
     id: 'rqdv5juczeskfw1e867',
     name: 'Melting Pot',
     description: 'Fine dining',
@@ -25,7 +25,10 @@ void main() {
     address: 'Jl. Mawar',
     pictureId: '14',
     categories: [Category(name: 'Indonesia')],
-    menus: Menus(foods: [Category(name: 'Nasi')], drinks: [Category(name: 'Teh')]),
+    menus: Menus(
+      foods: [Category(name: 'Nasi')],
+      drinks: [Category(name: 'Teh')],
+    ),
     rating: 4.5,
     customerReviews: const [],
     favorite: 0,
@@ -41,7 +44,7 @@ void main() {
         error: false,
         message: 'success',
         count: 1,
-        restaurants: [_dummyResto()],
+        restaurants: [dummyResto()],
       );
 
       when(() => api.getRestaurantList()).thenAnswer((_) async => listResponse);
@@ -49,7 +52,8 @@ void main() {
       await provider.fetchRestaurantList();
 
       expect(provider.listState, isA<AppLoadedState<List<Restaurant>>>());
-      final data = (provider.listState as AppLoadedState<List<Restaurant>>).data;
+      final data =
+          (provider.listState as AppLoadedState<List<Restaurant>>).data;
       expect(data.length, 1);
       expect(data.first.name, 'Melting Pot');
     });

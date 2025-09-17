@@ -23,7 +23,9 @@ class _FavoriteIconWidgetState extends State<FavoriteIconWidget> {
 
     Future.microtask(() async {
       await localDatabaseProvider.loadRestaurantValueById(widget.restaurant.id);
-      final value = localDatabaseProvider.checkItemFavorite(widget.restaurant.id);
+      final value = localDatabaseProvider.checkItemFavorite(
+        widget.restaurant.id,
+      );
       favoriteIconProvider.isFavorite = value;
     });
   }
@@ -37,7 +39,9 @@ class _FavoriteIconWidgetState extends State<FavoriteIconWidget> {
         final isFavorite = favoriteIconProvider.isFavorite;
 
         if (isFavorite) {
-          await localDatabaseProvider.removeRestaurantValueById(widget.restaurant.id);
+          await localDatabaseProvider.removeRestaurantValueById(
+            widget.restaurant.id,
+          );
         } else {
           await localDatabaseProvider.saveRestaurantValue(widget.restaurant);
         }
@@ -45,10 +49,11 @@ class _FavoriteIconWidgetState extends State<FavoriteIconWidget> {
         localDatabaseProvider.loadAllRestaurantValue();
 
         final message = localDatabaseProvider.message;
+        if (!context.mounted) return;
         if (message.isNotEmpty) {
-          ScaffoldMessenger.of(context).showSnackBar(
-            SnackBar(content: Text(message)),
-          );
+          ScaffoldMessenger.of(
+            context,
+          ).showSnackBar(SnackBar(content: Text(message)));
         }
       },
       icon: Icon(

@@ -52,8 +52,9 @@ class LocalNotificationService {
       final notificationEnabled = await _isAndroidPermissionGranted();
       final requestAlarmEnabled = await _requestExactAlarmsPermission();
 
-      if (!notificationEnabled ) {
-        final requestNotificationsPermission = await _requestAndroidNotificationsPermission();
+      if (!notificationEnabled) {
+        final requestNotificationsPermission =
+            await _requestAndroidNotificationsPermission();
         return requestNotificationsPermission && requestAlarmEnabled;
       }
 
@@ -144,7 +145,7 @@ class LocalNotificationService {
 
   Future<List<PendingNotificationRequest>> pendingNotificationRequests() async {
     final List<PendingNotificationRequest> pendingNotificationRequests =
-    await flutterLocalNotificationsPlugin.pendingNotificationRequests();
+        await flutterLocalNotificationsPlugin.pendingNotificationRequests();
     return pendingNotificationRequests;
   }
 

@@ -16,71 +16,70 @@ class AppProvider extends ChangeNotifier {
 
   AppResultState<List<Restaurant>> get listState => _listState;
 
-  AppResultState<Restaurant> _detailState =
-      AppNoneState<Restaurant>();
+  AppResultState<Restaurant> _detailState = AppNoneState<Restaurant>();
 
   AppResultState<Restaurant> get detailState => _detailState;
 
   Future<void> fetchRestaurantList() async {
+    _listState = AppLoadingState<List<Restaurant>>();
+    notifyListeners();
+
     try {
-      _listState = AppLoadingState<List<Restaurant>>();
-      notifyListeners();
-
       final response = await _apiServices.getRestaurantList();
-
-      if (response.error) {
-        _detailState = AppErrorState("Failed to load restaurant list. Please try again later.");
-        notifyListeners();
-      } else {
-        _listState = AppLoadedState<List<Restaurant>>(
-          response.restaurants,
-        );
-        notifyListeners();
-      }
+      _listState = response.error
+          ? AppErrorState<List<Restaurant>>(
+              "Failed to load restaurant list. Please try again later.",
+            )
+          : AppLoadedState<List<Restaurant>>(response.restaurants);
     } on Exception catch (e) {
-      _detailState = AppErrorState("Something went wrong while loading restaurants. Please check your connection.");
+      _listState = AppErrorState<List<Restaurant>>(
+        "Something went wrong while loading restaurants. Please check your connection.",
+      );
       log(e.toString(), name: "ERROR_RestaurantProvider", level: 1000);
+    } finally {
       notifyListeners();
     }
   }
 
   Future<void> fetchRestaurantDetail(String restaurantId) async {
+    _detailState = AppLoadingState<Restaurant>();
+    notifyListeners();
+
     try {
-      _detailState = AppLoadingState<Restaurant>();
-      notifyListeners();
-
       final response = await _apiServices.getRestaurantDetail(restaurantId);
-
-      if (response.error) {
-        _detailState = AppErrorState("Failed to load restaurant details. Please try again.");
-        notifyListeners();
-      } else {
-        _detailState = AppLoadedState<Restaurant>(response.restaurant);
-        notifyListeners();
-      }
+      _detailState = response.error
+          ? AppErrorState<Restaurant>(
+              "Failed to load restaurant details. Please try again.",
+            )
+          : AppLoadedState<Restaurant>(response.restaurant);
     } on Exception catch (e) {
-      _detailState = AppErrorState("Something went wrong while fetching restaurant details.");
+      _detailState = AppErrorState<Restaurant>(
+        "Something went wrong while fetching restaurant details.",
+      );
       log(e.toString(), name: "ERROR_RestaurantProvider", level: 1000);
+    } finally {
       notifyListeners();
     }
   }
 
   Future<void> searchRestaurant(String query) async {
-    try {
-      _listState = AppLoadingState<List<Restaurant>>();
-      notifyListeners();
+    _listState = AppLoadingState<List<Restaurant>>();
+    notifyListeners();
 
+    try {
       final response = await _apiServices.getRestaurantSearch(query);
 
-      _listState = AppLoadedState<List<Restaurant>>(
-        response.restaurants,
-      );
-      notifyListeners();
-
-      notifyListeners();
+      _listState = response.error
+          ? AppErrorState<List<Restaurant>>(
+              "Failed to load restaurant list. Please try again later.",
+            )
+          : AppLoadedState<List<Restaurant>>(response.restaurants);
     } catch (e) {
-      _detailState = AppErrorState("Failed to search restaurants. Please try again.");
+      _listState = AppErrorState<List<Restaurant>>(
+        "Failed to search restaurants. Please try again.",
+      );
       log(e.toString(), name: "ERROR_RestaurantProvider", level: 1000);
+    } finally {
       notifyListeners();
     }
   }
@@ -90,6 +89,9 @@ class AppProvider extends ChangeNotifier {
     String name,
     String review,
   ) async {
+    _detailState = AppLoadingState<Restaurant>();
+    notifyListeners();
+
     try {
       await _apiServices.postRestaurantReview(
         id: restaurantId,
@@ -97,18 +99,18 @@ class AppProvider extends ChangeNotifier {
         review: review,
       );
 
-      _detailState = AppLoadingState<Restaurant>();
-      notifyListeners();
-
       final response = await _apiServices.getRestaurantDetail(restaurantId);
-      if (response.error) {
-        _detailState = AppErrorState("Failed to post review. Please try again.");
-      } else {
-        _detailState = AppLoadedState<Restaurant>(response.restaurant);
-      }
+      _detailState = response.error
+          ? AppErrorState<Restaurant>(
+              "Failed to post review. Please try again.",
+            )
+          : AppLoadedState<Restaurant>(response.restaurant);
     } on Exception catch (e) {
-      _detailState = AppErrorState("Something went wrong while posting your review.");
+      _detailState = AppErrorState<Restaurant>(
+        "Something went wrong while posting your review.",
+      );
       log(e.toString(), name: "ERROR_RestaurantProvider", level: 1000);
+    } finally {
       notifyListeners();
     }
   }

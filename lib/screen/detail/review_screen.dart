@@ -70,9 +70,7 @@ class _ReviewScreenState extends State<ReviewScreen> {
                   child: ElevatedButton.icon(
                     icon: Icon(
                       Icons.rate_review_outlined,
-                      color: Theme.of(
-                        context,
-                      ).colorScheme.onSurface.withOpacity(0.6),
+                      color: Theme.of(context).colorScheme.onSurface,
                     ),
                     label: Text(
                       'Add Review',
@@ -94,18 +92,14 @@ class _ReviewScreenState extends State<ReviewScreen> {
                         return;
                       }
 
-                      await context
-                          .read<AppProvider>()
-                          .postRestaurantReview(
-                            widget.restaurantId,
-                            name,
-                            review,
-                          );
+                      await context.read<AppProvider>().postRestaurantReview(
+                        widget.restaurantId,
+                        name,
+                        review,
+                      );
 
-                      final state = context
-                          .read<AppProvider>()
-                          .detailState;
-                      if (!mounted) return;
+                      if (!context.mounted) return;
+                      final state = context.read<AppProvider>().detailState;
                       if (state is AppErrorState<Restaurant>) {
                         ScaffoldMessenger.of(
                           context,
