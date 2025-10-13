@@ -119,10 +119,6 @@ Contributions are welcome! Please follow these steps:
 3.  Make your changes and commit them with clear, concise messages.
 4.  Submit a pull request.
 
-## 📝 License
-
-This project is licensed under the MIT License - see the [LICENSE](LICENSE) file for details.
-
 ## 📬 Contact
 
 If you have any questions or suggestions, feel free to contact me at [mhmdnurulkarim@gmail.com](mailto:mhmdnurulkarim@gmail.com).
