@@ -125,7 +125,7 @@ This project is licensed under the MIT License - see the [LICENSE](LICENSE) file
 
 ## 📬 Contact
 
-If you have any questions or suggestions, feel free to contact me at [mhmdnurulkarim@example.com](mailto:mhmdnurulkarim@example.com).
+If you have any questions or suggestions, feel free to contact me at [mhmdnurulkarim@gmail.com](mailto:mhmdnurulkarim@gmail.com).
 
 ## 💖 Thanks Message
 
